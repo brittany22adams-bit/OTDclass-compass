@@ -201,6 +201,9 @@ body[data-view=home] .plA{left:auto;right:clamp(96px,13vw,200px);width:clamp(140
 .bTop h2{font-size:22px;font-weight:800}
 .bTop .course{color:var(--warm);font-weight:700}
 .bTop .sp{flex:1}
+#hideHere[aria-pressed=true]{background:#fbe3cf;border-color:#ec9a5b}
+.shareTag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;margin:6px 0 2px}
+.shareTag.on{background:#d4ece1;color:#24614a}.shareTag.off{background:#e3eef4;color:#3f6177}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:5px 10px;border-radius:99px;background:#e3eef4}
 .pill i{width:8px;height:8px;border-radius:50%;background:#5aa98a}
 .pill.off i{background:var(--conf)}
@@ -246,6 +249,7 @@ body[data-view=home] .plA{left:auto;right:clamp(96px,13vw,200px);width:clamp(140
     <span class="sp"></span>
     <div class="switch"><span id="openLbl">Participation on</span><button role="switch" id="openSw" aria-checked="false" aria-labelledby="openLbl"></button></div>
     <button class="small" id="open2">Open for 2 min</button>
+    <button class="ghost small" id="hideHere" style="border-color:#cfe0dc" aria-pressed="false">Hide results on this screen</button>
     <button class="ghost" id="fsBtn" style="border-color:#cfe0dc">Full screen</button>
     <button class="ghost" id="bExit" style="border-color:#cfe0dc">Exit</button>
   </header>
@@ -282,7 +286,7 @@ body[data-view=home] .plA{left:auto;right:clamp(96px,13vw,200px);width:clamp(140
 
       <div class="bCard" data-bpane="ci">
         <h3>Class check-ins</h3>
-        <p class="subtle" style="margin-top:-6px">Open and close each class the same way. A few anonymous questions each; results stay hidden until you share them.</p>
+        <p class="subtle" style="margin-top:-6px">Open and close each class the same way. A few anonymous questions each; you see results right away; students see them only when you share.</p>
         <div id="ciStart" class="item" style="margin-top:14px"></div>
         <div id="ciEnd" class="item" style="margin-top:14px"></div>
       </div>
@@ -736,17 +740,22 @@ function startRoutine(k) {
 function routineBars(k, rs, priv = false) {
   return ROUT[k].questions.flatMap((c, qi) => !!c.private !== priv ? [] : [el('p', { style: 'margin:14px 0 2px;font-weight:700', text: c.q }), ...bars({ options: c.options }, rs.map(r => ({ v: r['q' + qi] })).filter(r => r.v != null))]);
 }
+let hideHere = ls.get('cc-hide-here') === '1';
+$('#hideHere').onclick = () => { hideHere = !hideHere; ls.set('cc-hide-here', hideHere ? '1' : '0'); renderBoard(); };
+const shareTag = on => el('span', { class: 'shareTag ' + (on ? 'on' : 'off'), text: on ? 'Shared with the class' : 'Only you can see these results' });
 function renderRoutine(k, box) {
   const R0 = ROUT[k], r = routine(k), rs = rResp(k);
   box.replaceChildren();
   if (!r) { box.append(el('div', { class: 'row', style: 'justify-content:space-between' }, el('div', {}, el('b', { text: R0.title }), el('p', { class: 'subtle', style: 'margin:2px 0 0', text: R0.questions.map(c => c.q).join('  ·  ') })), el('button', { onclick: () => startRoutine(k) }, 'Open'))); return; }
   box.append(el('p', { class: 'subtle', style: 'margin:0 0 4px' }, r.open ? el('span', { class: 'liveDot' }) : null, (r.open ? 'Open · ' : 'Closed · ') + rs.length + (rs.length === 1 ? ' student' : ' students')), el('b', { style: 'font-size:18px', text: R0.title }));
-  if (r.reveal) box.append(...routineBars(k, rs), el('p', { class: 'mBig', style: 'margin:14px 0 0;color:var(--blue)', text: R0.prompt }));
-  else box.append(el('p', { class: 'subtle', text: 'Results are hidden. Share them when you want to talk about where the class is.' }));
-  if (R0.questions.some(c => c.private)) box.append(el('details', { style: 'margin-top:12px' },
+  box.append(shareTag(r.reveal));
+  if (hideHere) box.append(el('p', { class: 'subtle', text: 'Results are hidden on this screen. Turn off "Hide results on this screen" to see them.' }));
+  else box.append(...routineBars(k, rs));
+  if (r.reveal) box.append(el('p', { class: 'mBig', style: 'margin:14px 0 0;color:var(--blue)', text: R0.prompt }));
+  if (!hideHere && R0.questions.some(c => c.private)) box.append(el('details', { style: 'margin-top:12px' },
     el('summary', { style: 'cursor:pointer;font-weight:700', text: 'Mental health check-in (private: never on the full-screen display)' }), ...routineBars(k, rs, true)));
   box.append(el('div', { class: 'row', style: 'margin-top:12px' },
-    el('button', { class: 'small', style: 'background:#5aa98a', onclick: () => store.set('routines/' + k + '/reveal', !r.reveal) }, r.reveal ? 'Hide results' : 'Share results'),
+    el('button', { class: 'small', style: 'background:#5aa98a', onclick: () => store.set('routines/' + k + '/reveal', !r.reveal) }, r.reveal ? 'Stop sharing' : 'Share with class'),
     el('button', { class: 'small', onclick: () => store.set('routines/' + k + '/open', !r.open) }, r.open ? 'Close' : 'Reopen'),
     el('button', { class: 'small ghost', style: 'border-color:#cfe0dc', onclick: () => { store.remove('routines/' + k); store.remove('rResp/' + k); } }, 'Clear')));
 }
@@ -773,6 +782,8 @@ function renderConn() {
 }
 function renderBoard() {
   renderConn();
+  $('#hideHere').setAttribute('aria-pressed', String(hideHere));
+  $('#hideHere').textContent = hideHere ? 'Show results on this screen' : 'Hide results on this screen';
   const open = isOpen();
   $('#openSw').setAttribute('aria-checked', String(open));
   const until = settings().openUntil, left = until ? Math.max(0, Math.ceil((until - Date.now()) / 1000)) : 0;
@@ -802,11 +813,15 @@ function renderBoard() {
   else {
     pn.append(el('p', { class: 'subtle', style: 'margin:0 0 6px' }, p.open ? el('span', { class: 'liveDot' }) : null, p.open ? 'Live now · ' : 'Closed · ', resp.length + (resp.length === 1 ? ' response' : ' responses')),
       el('h3', { style: 'font-size:26px;overflow-wrap:anywhere', text: p.text }));
-    if (p.type === 'mc' && p.reveal) pn.append(...bars(p, resp), el('p', { class: 'mBig', style: 'margin:14px 0 0;color:var(--blue)', text: talkPrompt(p, resp) }));
-    else if (p.type === 'mc') pn.append(el('p', { class: 'subtle', text: 'Results are hidden so students commit before they see the class. Reveal them to start the discussion.' }));
+    if (p.type === 'mc') {
+      pn.append(shareTag(p.reveal));
+      if (hideHere) pn.append(el('p', { class: 'subtle', text: 'Results are hidden on this screen. Turn off "Hide results on this screen" to see them.' }));
+      else pn.append(...bars(p, resp));
+      if (p.reveal) pn.append(el('p', { class: 'mBig', style: 'margin:14px 0 0;color:var(--blue)', text: talkPrompt(p, resp) }));
+    }
     else pn.append(el('p', { class: 'subtle', text: 'Open response. Read them under Student answers, then ' + talkPrompt(p, resp).toLowerCase() }));
     pn.append(el('div', { class: 'row', style: 'margin-top:14px' },
-      p.type === 'mc' ? el('button', { class: 'small', style: 'background:#5aa98a', onclick: () => store.set('poll/reveal', !p.reveal) }, p.reveal ? 'Hide results' : 'Reveal results') : null,
+      p.type === 'mc' ? el('button', { class: 'small', style: 'background:#5aa98a', onclick: () => store.set('poll/reveal', !p.reveal) }, p.reveal ? 'Stop sharing' : 'Share with class') : null,
       el('button', { class: 'small', onclick: () => store.set('poll/open', !p.open) }, p.open ? 'Close responses' : 'Reopen'),
       el('button', { class: 'small ghost', style: 'border-color:#cfe0dc', onclick: () => { store.remove('poll'); store.remove('responses'); } }, 'Remove'),
       el('button', { class: 'small ghost', style: 'border-color:#cfe0dc', onclick: () => { store.set('bank/' + uid(), { text: p.text, type: p.type, options: p.options || [], ts: Date.now() }); toast('Saved to the question bank.'); } }, 'Save to bank')));
