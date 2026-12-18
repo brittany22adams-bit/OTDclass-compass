@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class Compass</title>
+<meta name="claude:search" content="A live classroom feedback board with soft illustrated houseplants in the background. Students join on their phones to answer the instructor's live questions, ask their own questions anonymously, answer anonymous start- and end-of-class check-ins, and signal whether they are following. The instructor's password-protected board shows a confusion meter, poll results, a question bank and a QR code to join, in a projector-friendly full-screen mode, with prompts that turn results into spoken discussion. Similar to Mentimeter, Poll Everywhere or a backchannel Q and A.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f8f7,#16262f);--card:light-dark(#fff,#1d313b);--ink:light-dark(#1f3a4d,#e8f1f2);--mute:light-dark(#5d7684,#a9bec6);--line:light-dark(#d5e4e0,#2e4651);--blue:#3f7fa6;--blueSoft:light-dark(#e3eef4,#24414f);--clear:#5aa98a;--conf:#ec9a5b;--sun:#f3c969;--warm:#a8701a;--navy:#1f3a4d;--g:#eef5f3;--disp:"Red Hat Display",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);line-height:1.08;margin:0}
+button,input,textarea,select{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 18px;font-weight:700;background:var(--blue);color:#fff}
+button.ghost{background:transparent;color:inherit;border:1.5px solid var(--line)}
+button.small{min-height:36px;padding:6px 12px;font-size:14px}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input,textarea,select{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+textarea{resize:vertical;min-height:110px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="plants" aria-hidden="true"><svg class="plA" viewBox="0 0 300 360"><defs><g id="lfA"><path d="M0 0 C-38 -18 -52 -70 -22 -104 C-6 -122 18 -118 28 -100 C52 -64 36 -18 0 0Z" fill="currentColor"/><path d="M0 0 C-2 -40 0 -80 4 -108" stroke="#fff" stroke-opacity=".45" stroke-width="3" fill="none"/></g></defs><use href="#lfA" transform="translate(150 262) rotate(-70) scale(1.0)" style="color:#8cc3a4"/><use href="#lfA" transform="translate(150 262) rotate(75) scale(0.95)" style="color:#6aa486"/><use href="#lfA" transform="translate(150 262) rotate(-35) scale(1.3)" style="color:#6aa486"/><use href="#lfA" transform="translate(150 262) rotate(45) scale(1.2)" style="color:#82b99b"/><use href="#lfA" transform="translate(150 262) rotate(10) scale(1.45)" style="color:#5d9a7c"/><rect x="60" y="255" width="180" height="24" rx="8" fill="#e3b79d"/><path d="M72 279 H228 L214 352 H86Z" fill="#d8a58a"/></svg><svg class="plB" viewBox="0 0 200 380"><defs><path id="lfB" d="M0 0 C-14 -60 -12 -160 0 -230 C12 -160 14 -60 0 0Z"/></defs><use href="#lfB" transform="translate(92 302) rotate(-14) scale(1.0)" fill="#4f8f72" stroke="#b7d8a8" stroke-width="3"/><use href="#lfB" transform="translate(108 302) rotate(12) scale(0.95)" fill="#467f66" stroke="#b7d8a8" stroke-width="3"/><use href="#lfB" transform="translate(84 302) rotate(-4) scale(0.8)" fill="#5f9e80" stroke="#b7d8a8" stroke-width="3"/><use href="#lfB" transform="translate(116 302) rotate(6) scale(0.85)" fill="#5f9e80" stroke="#b7d8a8" stroke-width="3"/><use href="#lfB" transform="translate(100 302) rotate(0) scale(1.15)" fill="#5a9a7a" stroke="#b7d8a8" stroke-width="3"/><rect x="38" y="296" width="124" height="18" rx="6" fill="#dfe8e3"/><path d="M48 314 H152 L143 376 H57Z" fill="#cfd9d3"/></svg><svg class="plC" viewBox="0 0 240 420"><defs><g id="lfC"><path d="M0 0 C-38 -18 -52 -70 -22 -104 C-6 -122 18 -118 28 -100 C52 -64 36 -18 0 0Z" fill="currentColor"/><path d="M0 0 C-2 -40 0 -80 4 -108" stroke="#fff" stroke-opacity=".45" stroke-width="3" fill="none"/></g></defs><path d="M120 0 L60 32 M120 0 L180 32" stroke="#b9a896" stroke-width="2" fill="none"/><g fill="none" stroke="#6aa486" stroke-width="3"><path d="M80 75 C60 150 100 200 70 280 C55 330 80 370 70 410"/><path d="M150 78 C175 140 140 190 165 250 C180 290 160 320 168 350"/><path d="M120 80 C125 120 112 150 120 190"/></g><use href="#lfC" transform="translate(79 110) rotate(-120) scale(.3)" style="color:#6aa486"/><use href="#lfC" transform="translate(84 150) rotate(120) scale(.3)" style="color:#8cc3a4"/><use href="#lfC" transform="translate(86 195) rotate(-120) scale(.3)" style="color:#6aa486"/><use href="#lfC" transform="translate(78 240) rotate(120) scale(.3)" style="color:#8cc3a4"/><use href="#lfC" transform="translate(68 290) rotate(-120) scale(.3)" style="color:#6aa486"/><use href="#lfC" transform="translate(66 330) rotate(120) scale(.3)" style="color:#8cc3a4"/><use href="#lfC" transform="translate(74 375) rotate(-120) scale(.3)" style="color:#6aa486"/><use href="#lfC" transform="translate(70 405) rotate(120) scale(.3)" style="color:#8cc3a4"/><use href="#lfC" transform="translate(160 110) rotate(120) scale(.3)" style="color:#6aa486"/><use href="#lfC" transform="translate(162 150) rotate(-120) scale(.3)" style="color:#8cc3a4"/><use href="#lfC" transform="translate(152 190) rotate(120) scale(.3)" style="color:#6aa486"/><use href="#lfC" transform="translate(160 230) rotate(-120) scale(.3)" style="color:#8cc3a4"/><use href="#lfC" transform="translate(172 270) rotate(120) scale(.3)" style="color:#6aa486"/><use href="#lfC" transform="translate(166 310) rotate(-120) scale(.3)" style="color:#8cc3a4"/><use href="#lfC" transform="translate(168 345) rotate(120) scale(.3)" style="color:#6aa486"/><use href="#lfC" transform="translate(121 105) rotate(-120) scale(.3)" style="color:#8cc3a4"/><use href="#lfC" transform="translate(118 140) rotate(120) scale(.3)" style="color:#6aa486"/><use href="#lfC" transform="translate(116 172) rotate(-120) scale(.3)" style="color:#8cc3a4"/><use href="#lfC" transform="translate(120 192) rotate(180) scale(.3)" style="color:#6aa486"/><path d="M58 30 H182 L168 82 H72Z" fill="#e3b79d"/></svg></div>
+<style>
+#plants{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#plants svg{position:absolute;opacity:.9}
+.plA{left:-12px;bottom:-14px;width:clamp(150px,22vw,330px)}
+.plB{right:-6px;bottom:-12px;width:clamp(110px,14vw,220px)}
+.plC{right:6%;top:0;width:clamp(110px,14vw,230px)}
+body:not([data-view=home]) .plC{display:none}
+body[data-view=home] .plA{left:auto;right:clamp(96px,13vw,200px);width:clamp(140px,18vw,260px)}
+@media(max-width:760px){#plants svg{opacity:.4}.plC{display:none}}
+#home>*,#board>*,#student>*:not(#paused){position:relative;z-index:1}
+</style>
+
+<style>
+#home{min-height:100vh;background:var(--g);color:#1f3a4d;display:grid;place-items:center;padding:32px 18px}
+.homeIn{width:min(980px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.homeIn h1{font-size:clamp(40px,7vw,64px);font-weight:800}
+.homeIn .course{color:var(--warm);font-weight:700;font-size:18px;margin:0 0 10px}
+.homeIn p.lead{font-size:18px;color:#46606e;max-width:34em}
+.roles{display:grid;gap:14px;margin-top:26px}
+.role{display:block;width:100%;text-align:left;background:#e6f0f3;border:1.5px solid #cfe0dc;border-radius:18px;padding:18px 20px;color:#1f3a4d}
+.role:hover{border-color:var(--warm)}
+.role b{font-family:var(--disp);font-size:22px;display:block}
+.role span{color:#5d7684;font-weight:500}
+#gate{background:#e6f0f3;border:1.5px solid #cfe0dc;border-radius:18px;padding:20px;margin-top:14px}
+#gate input{background:#f4f8f7;color:var(--navy);border-color:#cfe0dc;margin:10px 0}
+.gateRow{display:flex;gap:10px;flex-wrap:wrap}
+.err{color:#c2603a;font-weight:700;min-height:1.4em;margin:6px 0 0}
+.dial{width:100%;max-width:400px;justify-self:center}
+.modeNote{margin-top:22px;font-size:14px;color:#6b8390}
+@media(max-width:760px){.homeIn{grid-template-columns:1fr}.dial{max-width:230px;order:-1}}
+</style>
+<section id="home">
+  <div class="homeIn">
+    <div>
+      <h1>Class Compass</h1>
+      <p class="lead">Ask, answer and show how you're following, live in class. Nothing students post is tied to their name.</p>
+      <div class="roles">
+        <button class="role" id="goStudent"><b>I'm a student</b><span>Answer questions, ask your own, signal how you're following.</span></button>
+        <button class="role" id="goTeacher"><b>I'm the instructor</b><span>Open the display board. Password required.</span></button>
+      </div>
+      <form id="gate" hidden>
+        <label for="pw"><b>Instructor password</b></label>
+        <input id="pw" type="password" autocomplete="current-password">
+        <div class="gateRow"><button type="submit">Open the board</button><button type="button" class="ghost" id="gateBack">Back</button></div>
+        <p class="err" id="pwErr" role="alert"></p>
+      </form>
+      <p class="modeNote" data-modenote></p>
+    </div>
+    <svg class="dial" viewBox="-14 0 228 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="92" fill="#ffffff" stroke="#cfe0dc" stroke-width="3"/>
+      <circle cx="100" cy="100" r="70" fill="none" stroke="#cfe0dc" stroke-width="2" stroke-dasharray="3 8"/>
+      <g font-family="Red Hat Display, system-ui, sans-serif" font-weight="800" font-size="12" fill="#5d7684" text-anchor="middle">
+        <text x="100" y="30">LIVE</text><text x="100" y="182">CHECK-IN</text><text x="26" y="105">PULSE</text><text x="174" y="105">ASK</text>
+      </g>
+      <path d="M100 40 L114 100 L100 100 Z" fill="#4b9a7b"/><path d="M100 40 L86 100 L100 100 Z" fill="#7cc0a5"/>
+      <path d="M100 160 L114 100 L100 100 Z" fill="#d98447"/><path d="M100 160 L86 100 L100 100 Z" fill="#ec9a5b"/>
+      <circle cx="100" cy="100" r="9" fill="#f3c969"/>
+    </svg>
+  </div>
+</section>
+
+<style>
+#student{min-height:100vh}
+.sTop{background:light-dark(#e3eef4,#1d313b);color:#1f3a4d;padding:16px 18px 0}
+.sTopIn,.sMain{width:min(720px,100%);margin:0 auto}
+.sHead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sHead h2{font-size:24px;font-weight:800}
+.sHead .course{color:var(--warm);font-weight:700;font-size:14px;margin:0}
+.anon{font-size:14px;color:#5d7684;margin:6px 0 12px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:1 0 auto;background:transparent;color:#5d7684;border-radius:12px 12px 0 0;min-height:48px;padding:10px 14px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.sMain{padding:22px 18px 60px}
+.pane h3{font-size:26px;font-weight:800;margin-bottom:6px}
+.hint{color:var(--mute);margin:0 0 16px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px}
+.stack16>*+*{margin-top:12px}
+.count{font-size:14px;color:var(--mute);text-align:right;margin:4px 0 10px}
+.count.full{color:var(--conf);font-weight:700}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);padding:14px 16px;border-radius:14px;font-weight:500}
+.opt .L{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--blueSoft);font-weight:800;font-family:var(--disp)}
+.opt[aria-pressed=true]{border-color:var(--blue);background:var(--blueSoft)}
+.opt[aria-pressed=true] .L{background:var(--blue);color:#fff}
+.qItem{display:flex;gap:12px;align-items:flex-start}
+.qItem .tx{flex:1;overflow-wrap:anywhere}
+.meta{font-size:13px;color:var(--mute);margin-top:4px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:#d7f3ef;color:#0b5b5f}
+.pick{width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:500;overflow-wrap:anywhere}
+.pick[aria-pressed=true]{border-color:var(--blue)}
+.reply{border-left:3px solid var(--line);padding:4px 0 4px 12px;overflow-wrap:anywhere}
+.pulseBtns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pBtn{min-height:170px;border-radius:20px;font-family:var(--disp);font-size:22px;line-height:1.15;display:grid;place-items:center;gap:6px;background:var(--card);color:var(--ink);border:3px solid var(--line)}
+.pBtn small{font-family:"Red Hat Text",system-ui,sans-serif;font-size:14px;font-weight:500;color:var(--mute)}
+.pBtn.clear[aria-pressed=true]{background:#d4ece1;border-color:var(--clear);color:#1f3a4d}
+.pBtn.conf[aria-pressed=true]{background:#fbe3cf;border-color:var(--conf);color:#1f3a4d}
+.pBtn[aria-pressed=true] small{color:#46606e}
+
+.support{margin:12px 0 0;padding:14px 16px;border-radius:14px;background:light-dark(#e6f2ec,#1f3a33);border:1.5px solid #a9d2bd;color:var(--ink);overflow-wrap:anywhere}
+.cheer{margin:12px 0 0;padding:14px 16px;border-radius:14px;background:light-dark(#fdf3dc,#3a3320);border:1.5px solid #f3c969;color:var(--ink);font-weight:500}
+.empty{text-align:center;color:var(--mute);padding:28px 12px}
+.ok{background:#d7f3ef;color:#0b5b5f;border-radius:14px;padding:14px 16px;font-weight:700}
+#paused{position:fixed;inset:0;background:var(--g);color:#1f3a4d;display:grid;place-items:center;text-align:center;padding:24px;z-index:20}
+#paused h2{font-size:34px;font-weight:800;margin-bottom:10px}
+#paused p{color:#5d7684;max-width:26em}
+</style>
+<section id="student" hidden>
+  <header class="sTop"><div class="sTopIn">
+    <div class="sHead"><div><h2>Class Compass</h2></div><button class="ghost small" id="sExit" style="color:#1f3a4d;border-color:#cfe0dc">Leave</button></div>
+    <p class="anon">Anonymous. Nothing you post is tied to your name.</p>
+    <nav class="tabs" role="tablist" id="sTabs">
+      <button role="tab" data-tab="live" aria-selected="true">Live</button>
+      <button role="tab" data-tab="ask" aria-selected="false">Ask</button>
+      <button role="tab" data-tab="answer" aria-selected="false" id="tabAnswer" hidden>Answer</button>
+      <button role="tab" data-tab="pulse" aria-selected="false">Pulse</button>
+    </nav>
+  </div></header>
+  <main class="sMain">
+    <div class="pane" data-pane="live">
+      <h3>Live question</h3>
+      <p class="hint">When your instructor launches a question, it shows up here.</p>
+      <div id="liveBox"></div>
+      <form id="openForm" class="card" hidden>
+        <label for="openTx" class="hint" style="display:block">Your response</label>
+        <textarea id="openTx" maxlength="280"></textarea>
+        <div class="count" data-count="openTx">0 / 280</div>
+        <button type="submit">Send response</button>
+      </form>
+    </div>
+    <div class="pane" data-pane="ask" hidden>
+      <h3>Ask a question</h3>
+      <p class="hint">Ask your instructor or your classmates. Your instructor may put it to the class to answer out loud.</p>
+      <form id="askForm">
+        <label for="askTx" class="hint" style="display:block;margin-bottom:6px">Question</label>
+        <textarea id="askTx" maxlength="280" placeholder="What's still unclear?"></textarea>
+        <div class="count" data-count="askTx">0 / 280</div>
+        <button type="submit">Post question</button>
+      </form>
+      <h3 style="font-size:20px;margin-top:30px">Class questions</h3>
+      <div id="askList" class="stack16" style="margin-top:12px"></div>
+    </div>
+    <div class="pane" data-pane="answer" hidden>
+      <h3>Help a classmate</h3>
+      <p class="hint">Pick a question and post an answer. Your instructor can see answers too.</p>
+      <div id="pickList" class="stack16"></div>
+      <form id="replyForm" class="card" style="margin-top:16px" hidden>
+        <p id="replyFor" style="margin:0 0 10px;font-weight:700;overflow-wrap:anywhere"></p>
+        <div id="replyThread" class="stack16" style="margin-bottom:12px"></div>
+        <label for="replyTx" class="hint" style="display:block">Your answer</label>
+        <textarea id="replyTx" maxlength="280"></textarea>
+        <div class="count" data-count="replyTx">0 / 280</div>
+        <button type="submit">Post answer</button>
+      </form>
+    </div>
+    <div class="pane" data-pane="pulse" hidden>
+
+      <h3>How are you following?</h3>
+      <p class="hint">Change your signal any time your answer changes. Tap the same one again to withdraw it.</p>
+      <div class="pulseBtns">
+        <button class="pBtn clear" data-pulse="clear" aria-pressed="false">This makes sense<small>Clear</small></button>
+        <button class="pBtn conf" data-pulse="confused" aria-pressed="false">I'm lost<small>Confused</small></button>
+      </div>
+      <p class="hint" id="pulseNow" style="margin-top:14px"></p>
+    </div>
+  </main>
+  <div id="paused" hidden><div><h2>Class Compass is off</h2><p>Your instructor has paused participation, so nothing can be posted or viewed right now. This page reopens on its own.</p></div></div>
+</section>
+
+<style>
+#board{min-height:100vh;background:var(--g);color:#1f3a4d;--card:#ffffff;--line:#dbe7e4;--ink:#1f3a4d;--mute:#5d7684;--blueSoft:#e3eef4}
+#board input,#board textarea,#board select{background:#f4f8f7;color:#1f3a4d;border-color:#cfe0dc}
+.bTop{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 20px;border-bottom:1.5px solid #dbe7e4}
+.bTop h2{font-size:22px;font-weight:800}
+.bTop .course{color:var(--warm);font-weight:700}
+.bTop .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:5px 10px;border-radius:99px;background:#e3eef4}
+.pill i{width:8px;height:8px;border-radius:50%;background:#5aa98a}
+.pill.off i{background:var(--conf)}
+.switch{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.switch button{width:58px;min-height:32px;padding:0;border-radius:99px;background:#c3d3cf;position:relative}
+.switch button::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+.switch button[aria-checked=true]{background:#5aa98a}
+.switch button[aria-checked=true]::after{left:30px}
+.bGrid{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:20px;padding:20px;max-width:1400px;margin:0 auto}
+@media(max-width:900px){.bGrid{grid-template-columns:1fr}}
+.bCard{background:#ffffff;border:1.5px solid #dbe7e4;border-radius:18px;padding:18px}
+.bCard h3{font-size:18px;font-weight:800;margin-bottom:12px}
+.meter{display:flex;height:22px;border-radius:99px;overflow:hidden;background:#dbe7e4}
+.meter div{transition:width .3s}
+.mNums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.mNums div{background:#f4f8f7;border-radius:12px;padding:10px;text-align:center}
+.mNums b{display:block;font-family:var(--disp);font-size:32px;line-height:1}
+.mNums span{font-size:13px;color:#5d7684}
+.mBig{font-family:var(--disp);font-weight:800;font-size:20px;margin:0 0 10px}
+#qr{background:#fff;border-radius:12px;padding:10px;width:max-content;max-width:100%;margin:0 auto}
+#qr img,#qr canvas{display:block;width:180px;height:180px}
+.joinUrl{font-size:13px;color:#5d7684;overflow-wrap:anywhere;text-align:center;margin:10px 0}
+.bNav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.bNav button{background:#e6f0f3;color:#46606e;font-size:15px}
+.bNav button[aria-selected=true]{background:var(--sun);color:var(--navy)}
+.bNav .danger{margin-left:auto;background:transparent;border:1.5px solid #f1c9b5;color:#c2603a}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.item{background:#f4f8f7;border:1.5px solid #dbe7e4;border-radius:14px;padding:14px}
+.item .tx{overflow-wrap:anywhere;font-size:17px}
+.bar{display:grid;grid-template-columns:2em minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:8px 0}
+.bar .tr{height:28px;border-radius:8px;background:#dbe7e4;overflow:hidden}
+.bar .fl{height:100%;background:var(--blue);border-radius:8px}
+.bar b{font-family:var(--disp)}
+.bar .lab{grid-column:2/4;font-size:14px;color:#46606e;margin-top:-6px}
+.optIn{display:grid;grid-template-columns:2em minmax(0,1fr);gap:8px;align-items:center;margin-top:8px}
+.liveDot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#5aa98a;margin-right:6px}
+.subtle{color:#5d7684;font-size:14px}
+</style>
+<section id="board" hidden>
+  <header class="bTop">
+    <div><h2>Class Compass</h2></div>
+    <span class="pill" id="connPill"><i></i><span>Live</span></span>
+    <span class="sp"></span>
+    <div class="switch"><span id="openLbl">Participation on</span><button role="switch" id="openSw" aria-checked="false" aria-labelledby="openLbl"></button></div>
+    <button class="small" id="open2">Open for 2 min</button>
+    <button class="ghost" id="fsBtn" style="border-color:#cfe0dc">Full screen</button>
+    <button class="ghost" id="bExit" style="border-color:#cfe0dc">Exit</button>
+  </header>
+  <div class="bGrid">
+    <aside class="stack16">
+      <div class="bCard">
+        <h3>Confusion meter</h3>
+        <p class="mBig" id="mBig">No signals yet</p>
+        <div class="meter" aria-hidden="true"><div id="mClear" style="background:var(--clear);width:0"></div><div id="mConf" style="background:var(--conf);width:0"></div></div>
+        <div class="mNums">
+          <div><b id="nClear">0</b><span>Clear</span></div>
+          <div><b id="nConf">0</b><span>Confused</span></div>
+          <div><b id="nAns">0</b><span>Answered</span></div>
+        </div>
+        <p class="subtle" style="margin:0 0 12px">Answered counts responses to the live question.</p>
+        <button class="ghost small" id="resetMeter" style="border-color:#cfe0dc">Reset meter</button>
+      </div>
+      <div class="bCard">
+        <h3>Scan to join</h3>
+        <div id="qr"></div>
+        <p class="joinUrl" id="joinUrl"></p>
+        <button class="ghost small" id="qrBig" style="border-color:#cfe0dc;width:100%">Show large for the room</button>
+      </div>
+    </aside>
+    <main>
+      <nav class="bNav" role="tablist" id="bTabs">
+        <button role="tab" data-btab="ci" aria-selected="true">Check-ins <span data-n="ci"></span></button>
+        <button role="tab" data-btab="poll" aria-selected="false">Live poll</button>
+        <button role="tab" data-btab="bank" aria-selected="false">Question bank</button>
+        <button role="tab" data-btab="sq" aria-selected="false">Student questions <span data-n="sq"></span></button>
+        <button role="tab" data-btab="sa" aria-selected="false">Student answers <span data-n="sa"></span></button>
+        <button class="danger" id="clearAll">Clear all</button>
+      </nav>
+
+      <div class="bCard" data-bpane="ci">
+        <h3>Class check-ins</h3>
+        <p class="subtle" style="margin-top:-6px">Open and close each class the same way. A few anonymous questions each; results stay hidden until you share them.</p>
+        <div id="ciStart" class="item" style="margin-top:14px"></div>
+        <div id="ciEnd" class="item" style="margin-top:14px"></div>
+      </div>
+
+      <div class="bCard" data-bpane="poll" hidden>
+        <div id="pollNow"></div>
+        <form id="pollForm" class="stack16" style="margin-top:22px;border-top:1.5px solid #dbe7e4;padding-top:18px">
+          <h3 style="margin:0">New question</h3>
+          <div><label for="pfText" class="subtle">Question</label><textarea id="pfText" maxlength="280" style="min-height:80px"></textarea></div>
+          <div><label for="pfType" class="subtle">Response type</label>
+            <select id="pfType"><option value="mc">Multiple choice</option><option value="open">Open response</option></select></div>
+          <div id="pfOpts"><span class="subtle">Choices (leave blank to skip)</span>
+            <div class="optIn"><b>A</b><input id="pfA" aria-label="Choice A"></div>
+            <div class="optIn"><b>B</b><input id="pfB" aria-label="Choice B"></div>
+            <div class="optIn"><b>C</b><input id="pfC" aria-label="Choice C"></div>
+            <div class="optIn"><b>D</b><input id="pfD" aria-label="Choice D"></div>
+          </div>
+          <div class="row"><button type="submit">Launch now</button><button type="button" class="ghost" id="pfSave" style="border-color:#cfe0dc">Save to bank</button></div>
+          <p class="err" id="pfErr" role="alert"></p>
+        </form>
+      </div>
+
+      <div class="bCard" data-bpane="bank" hidden>
+        <h3>Question bank</h3>
+        <p class="subtle" style="margin-top:-6px">Prepare questions ahead of class, then launch them with one tap.</p>
+        <div id="bankList" class="stack16"></div>
+      </div>
+
+      <div class="bCard" data-bpane="sq" hidden>
+        <div class="row" style="justify-content:space-between;margin-bottom:12px"><h3 style="margin:0">Student questions</h3>
+          <div class="row"><button class="small ghost" id="typedSw" style="border-color:#cfe0dc">Typed peer answers: off</button><button class="small" id="sortOld" aria-pressed="true">Oldest first</button><button class="small ghost" id="sortNew" aria-pressed="false" style="border-color:#cfe0dc">Newest first</button></div></div>
+        <div id="sqList" class="stack16"></div>
+      </div>
+
+      <div class="bCard" data-bpane="sa" hidden>
+        <h3>Student answers</h3>
+        <div id="saList" class="stack16"></div>
+      </div>
+
+    </main>
+  </div>
+</section>
+
+<style>
+.over{position:fixed;inset:0;z-index:50;background:var(--g);color:#1f3a4d;overflow:auto}
+#show{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:4vw;padding:5vh 5vw;align-content:start}
+#show h2{font-size:clamp(30px,4.2vw,64px);font-weight:800;overflow-wrap:anywhere}
+#show .bar{grid-template-columns:2.2em minmax(0,1fr) 4em;font-size:clamp(18px,1.8vw,28px)}
+#show .bar .tr{height:clamp(32px,4vh,52px)}
+#show .compact .bar{margin:2px 0}#show .compact .bar .tr{height:20px}#show .compact .bar .lab{margin-top:-4px}
+#show .closeHint{position:fixed;bottom:14px;left:0;right:0;text-align:center;color:#7d93a0;font-size:14px}
+#show .mNums b{font-size:clamp(32px,4vw,60px)}
+#showQr{position:fixed;right:24px;bottom:40px;background:#fff;border-radius:14px;padding:10px}
+#showQr img,#showQr canvas{width:140px;height:140px;display:block}
+@media(max-width:800px){#show{grid-template-columns:1fr}#showQr{display:none}}
+#qrOver{display:grid;place-items:center;text-align:center;padding:24px}
+#qrOver .q{background:#fff;padding:18px;border-radius:18px;display:inline-block}
+#qrOver .q img,#qrOver .q canvas{width:min(70vh,80vw);height:min(70vh,80vw);display:block}
+dialog{border:0;border-radius:18px;padding:22px;max-width:420px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#1f3a4d55}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;z-index:60;max-width:90vw}
+</style>
+<div id="show" class="over" hidden></div>
+<div id="qrOver" class="over" hidden><div><div class="q" id="qrBigBox"></div><p style="font-size:22px;margin:18px 0 4px;font-family:var(--disp);font-weight:800">Scan to join</p><p class="subtle" id="qrBigUrl" style="overflow-wrap:anywhere"></p><p style="color:#7d93a0;font-size:14px">Click anywhere, or press Esc, to close.</p></div></div>
+<dialog id="dlg"><h3 id="dlgT" style="font-size:22px;margin-bottom:8px"></h3><p id="dlgB" style="margin:0 0 18px"></p><div class="row" style="display:flex;gap:10px;justify-content:flex-end"><button class="ghost" id="dlgNo">Cancel</button><button id="dlgYes" style="background:#c2603a">Confirm</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+/* ============================================================
+   SETTINGS: edit these before you share the page
+   ============================================================ */
+const CONFIG = {
+  teacherPassword: "compass531",       // a light lock, not real security
+  maxChars: 280,
+  joinUrl: "",                          // optional: the public address students should open (used for the QR code)
+  firebase: {
+    apiKey: "AIzaSyA29d0qrVp0F_1y-zeLfOAQf0dgY4hKnPg",
+    authDomain: "otd-compass.firebaseapp.com",
+    databaseURL: "https://otd-compass-default-rtdb.firebaseio.com",
+    projectId: "otd-compass",
+    storageBucket: "otd-compass.firebasestorage.app",
+    messagingSenderId: "154934576102",
+    appId: "1:154934576102:web:307a11c156cdf26d7ccc27"
+  },
+
+  // Shown only on a student's own phone when they pick one of the harder mental health answers
+  supportNote: "Thanks for being honest. It's okay not to have it all together all the time. I'm around after class if you want to talk, and you can always reach out to any of us in the OTD department. We're here to help you. Counseling Services is here for you too.",
+  supportLink: { text: "WNE Counseling Services", url: "https://wne.edu/center-for-health-and-wellness/counseling/index" },
+
+  // Start- and end-of-class check-ins: edit the wording here (up to 4 choices each)
+  routines: {
+    start: {
+      title: "Start-of-class check-in",
+      questions: [
+        // private: never shown on the full-screen display; supportFrom: choices from this one on show students the support note
+        { q: "How are you arriving today?", options: ["Feeling good", "Hanging in there", "Struggling a bit", "Having a hard time"], private: true, supportFrom: 2,
+          notes: ["Love that! Bring that energy in with you today.", "Hanging in there counts. Thanks for showing up! I'm here if you need anything."] },
+        { q: "How do you feel about today's material?", options: ["Prepared and confident", "Prepared, with questions", "Skimmed it", "Haven't gotten to it yet"],
+          notes: ["Awesome! See if you can help a peer today who might not have a grasp on the material yet.", "Perfect. Questions mean you're thinking. Feel free to bring them up in class today.", "Some is better than none! Make sure you fill in any gaps and revisit the materials before next week.", "This happens. Let me know if you want to chat about time management techniques so you don't fall behind."] }
+      ],
+      prompt: "Turn to a neighbor, or unmute: what's one question you're bringing in today?"
+    },
+    end: {
+      title: "End-of-class check-out",
+      questions: [
+        { q: "How solid does today's material feel?", options: ["I could teach it", "I have the main ideas", "Some of it is muddy", "I'm lost"],
+          notes: ["Love it! Try explaining one concept to a classmate this week. It'll lock it in.", "Great foundation. A quick look back at your notes before next class will fill in the details.", "That's normal with new material. Rewatch the tricky parts of the recording and bring your questions next class.", "Thanks for being honest. Reach out to a GA or a classmate this week, and come talk with me if you're still stuck."] },
+        { q: "What will you do before next class?", options: ["Review the recording or materials", "Meet with a GA", "Study with a classmate", "I'm all set"],
+          notes: ["Great plan. Start with whatever felt muddiest today.", "Smart move. Bring specific questions to make the most of your time.", "Love that. Teaching each other is one of the best ways to learn.", "Awesome. See you next class!"] }
+      ],
+      prompt: "Before you go: share one takeaway from today, out loud or unmuted."
+    }
+  }
+};
+</script>
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const el = (tag, props = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return e;
+};
+const ls = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} }
+};
+const ss = {
+  get(k) { try { return sessionStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { sessionStorage.setItem(k, v); } catch {} },
+  del(k) { try { sessionStorage.removeItem(k); } catch {} }
+};
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const device = ls.get('cc-device') || (() => { const d = 'd' + uid(); ls.set('cc-device', d); return d; })();
+const when = ts => new Date(ts).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+const LETTERS = 'ABCD';
+const MAX = CONFIG.maxChars;
+
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
+function ask(title, body, yes = 'Confirm') {
+  return new Promise(res => {
+    const d = $('#dlg'); $('#dlgT').textContent = title; $('#dlgB').textContent = body; $('#dlgYes').textContent = yes;
+    const done = v => { d.close(); $('#dlgYes').onclick = $('#dlgNo').onclick = null; res(v); };
+    $('#dlgYes').onclick = () => done(true); $('#dlgNo').onclick = () => done(false);
+    d.oncancel = () => done(false);
+    try { d.showModal(); } catch { res(true); }
+  });
+}
+
+/* ---------- data store: demo (this device) or live (Firebase) ---------- */
+let S = {};
+const subs = [];
+const notify = () => subs.forEach(f => f());
+let store;
+
+function localStore() {
+  const KEY = 'cc-state-v1';
+  const load = () => { try { S = JSON.parse(ls.get(KEY) || '{}') || {}; } catch { S = {}; } };
+  load();
+  addEventListener('storage', e => { if (e.key === KEY) { load(); notify(); } });
+  const write = (path, val) => {
+    const ks = path.split('/'); let o = S;
+    for (let i = 0; i < ks.length - 1; i++) { if (!o[ks[i]] || typeof o[ks[i]] !== 'object') o[ks[i]] = {}; o = o[ks[i]]; }
+    const last = ks[ks.length - 1];
+    if (val == null) delete o[last]; else o[last] = JSON.parse(JSON.stringify(val));
+  };
+  const save = () => { ls.set(KEY, JSON.stringify(S)); notify(); };
+  return {
+    mode: 'demo',
+    set(p, v) { write(p, v); save(); },
+    remove(p) { write(p, null); save(); },
+    update(p, obj) { for (const [k, v] of Object.entries(obj)) write(p + '/' + k, v); save(); }
+  };
+}
+
+function loadScript(src) {
+  return new Promise((res, rej) => { const s = el('script', { src }); s.onload = res; s.onerror = rej; document.head.append(s); });
+}
+async function liveStore(cfg) {
+  const base = 'https://cdn.jsdelivr.net/npm/firebase@10.12.2/';
+  await loadScript(base + 'firebase-app-compat.js');
+  await loadScript(base + 'firebase-database-compat.js');
+  firebase.initializeApp(cfg);
+  const db = firebase.database();
+  const root = db.ref('classcompass');
+  root.on('value', snap => { S = snap.val() || {}; notify(); });
+  db.ref('.info/connected').on('value', s => setConn(s.val() === true));
+  return {
+    mode: 'live',
+    set: (p, v) => root.child(p).set(v),
+    remove: p => root.child(p).remove(),
+    update: (p, o) => root.child(p).update(o)
+  };
+}
+let connected = true;
+function setConn(ok) { connected = ok; renderConn(); }
+
+/* ---------- derived state ---------- */
+const settings = () => S.settings || {};
+const isOpen = () => { const st = settings(); return st.open === true && (!st.openUntil || Date.now() < st.openUntil); };
+const poll = () => S.poll || null;
+const questions = () => Object.entries(S.questions || {}).map(([id, q]) => ({ id, ...q, replies: Object.entries(q.replies || {}).map(([rid, r]) => ({ rid, ...r })).sort((a, b) => a.ts - b.ts) }));
+const responses = () => { const p = poll(); return p ? Object.values((S.responses || {})[p.id] || {}) : []; };
+const responseEntries = () => { const p = poll(); return p ? Object.entries((S.responses || {})[p.id] || {}) : []; };
+const pulse = () => S.pulse || {};
+const ROUT = CONFIG.routines || {};
+const routine = k => (S.routines || {})[k] || null;
+const rResp = k => Object.values((S.rResp || {})[k] || {});
+const activeRoutine = () => Object.keys(ROUT).filter(routine).sort((a, b) => routine(b).ts - routine(a).ts)[0] || null;
+const bank = () => Object.entries(S.bank || {}).map(([id, b]) => ({ id, ...b })).sort((a, b) => a.ts - b.ts);
+
+/* ---------- views ---------- */
+let view = 'home';
+function show(v) {
+  view = v;
+  document.body.dataset.view = v;
+  $('#home').hidden = v !== 'home';
+  $('#student').hidden = v !== 'student';
+  $('#board').hidden = v !== 'board';
+  const h = v === 'student' ? '#join' : v === 'board' ? '#board' : '';
+  if (location.hash !== h) { try { history.replaceState(null, '', h || location.pathname + location.search); } catch {} }
+  render();
+}
+function route() {
+  const h = location.hash.slice(1);
+  if (h === 'join') show('student');
+  else if (h === 'board' && ss.get('cc-teacher') === '1') show('board');
+  else show('home');
+}
+
+$('#goStudent').onclick = () => show('student');
+$('#goTeacher').onclick = () => { $('#gate').hidden = false; $('#pw').focus(); };
+$('#gateBack').onclick = () => { $('#gate').hidden = true; $('#pwErr').textContent = ''; };
+$('#gate').onsubmit = e => {
+  e.preventDefault();
+  if ($('#pw').value === CONFIG.teacherPassword) { ss.set('cc-teacher', '1'); $('#pw').value = ''; $('#gate').hidden = true; $('#pwErr').textContent = ''; show('board'); }
+  else $('#pwErr').textContent = 'That password is not right.';
+};
+$('#sExit').onclick = () => show('home');
+$('#bExit').onclick = () => { ss.del('cc-teacher'); show('home'); };
+addEventListener('hashchange', route);
+
+/* character counters */
+$$('[data-count]').forEach(c => {
+  const f = $('#' + c.dataset.count);
+  const upd = () => { c.textContent = f.value.length + ' / ' + MAX; c.classList.toggle('full', f.value.length >= MAX); };
+  f.addEventListener('input', upd); upd();
+});
+
+/* ---------- student ---------- */
+let sTab = 'live', pickId = null;
+$$('#sTabs [data-tab]').forEach(b => b.onclick = () => {
+  sTab = b.dataset.tab;
+  $$('#sTabs [data-tab]').forEach(x => x.setAttribute('aria-selected', x === b));
+  $$('#student [data-pane]').forEach(p => p.hidden = p.dataset.pane !== sTab);
+  renderStudent();
+});
+const cooldown = {};
+function cool(kind) {
+  const now = Date.now();
+  if (cooldown[kind] && now - cooldown[kind] < 8000) { toast('Give it a few seconds before posting again.'); return false; }
+  cooldown[kind] = now; return true;
+}
+const myQs = new Set(JSON.parse(ls.get('cc-myqs') || '[]'));
+
+$('#askForm').onsubmit = e => {
+  e.preventDefault();
+  const t = $('#askTx').value.trim().slice(0, MAX);
+  if (!t || !isOpen() || !cool('ask')) return;
+  const id = uid();
+  store.set('questions/' + id, { text: t, ts: Date.now() });
+  myQs.add(id); ls.set('cc-myqs', JSON.stringify([...myQs]));
+  $('#askTx').value = ''; $('#askTx').dispatchEvent(new Event('input'));
+  toast('Question posted.');
+};
+$('#replyForm').onsubmit = e => {
+  e.preventDefault();
+  const t = $('#replyTx').value.trim().slice(0, MAX);
+  if (!t || !pickId || !isOpen() || !cool('reply')) return;
+  if (!(S.questions || {})[pickId]) { toast('That question was removed.'); return; }
+  store.set('questions/' + pickId + '/replies/' + uid(), { text: t, ts: Date.now() });
+  $('#replyTx').value = ''; $('#replyTx').dispatchEvent(new Event('input'));
+  toast('Answer posted.');
+};
+$('#openForm').onsubmit = e => {
+  e.preventDefault();
+  const p = poll(), t = $('#openTx').value.trim().slice(0, MAX);
+  if (!p || !p.open || !t || !isOpen()) return;
+  store.set('responses/' + p.id + '/' + device, { v: t, ts: Date.now() });
+  toast('Response sent. You can update it while the question is open.');
+};
+$$('[data-pulse]').forEach(b => b.onclick = () => {
+  if (!isOpen()) return;
+  const k = b.dataset.pulse;
+  if (pulse()[device] === k) store.remove('pulse/' + device); else store.set('pulse/' + device, k);
+});
+ 
+function renderStudent() {
+  $('#paused').hidden = isOpen();
+  if (!isOpen()) return;
+  const typed = !!settings().typedAnswers;
+  $('#tabAnswer').hidden = !typed;
+  if (!typed && sTab === 'answer') { $('[data-tab=live]').click(); return; }
+  const p = poll(), mine = p ? ((S.responses || {})[p.id] || {})[device] : null;
+
+  /* live */
+  const lb = $('#liveBox'); lb.replaceChildren();
+  $('#openForm').hidden = true;
+  const spot = S.spotlight ? questions().find(q => q.id === S.spotlight) : null;
+  if (spot) lb.append(el('div', { class: 'card', style: 'margin-bottom:16px;border-color:var(--blue)' },
+    el('p', { class: 'meta', style: 'margin:0 0 4px', text: 'A classmate asked' }),
+    el('p', { style: 'margin:0 0 12px;font-family:var(--disp);font-weight:800;font-size:22px;line-height:1.2;overflow-wrap:anywhere', text: spot.text }),
+    el('p', { class: 'meta', text: 'Can you answer it? Raise your hand, or unmute if you are online.' })));
+  const openR = Object.keys(ROUT).filter(k => routine(k) && routine(k).open);
+  openR.forEach(k => {
+    const r = routine(k), mineR = ((S.rResp || {})[k] || {})[device] || {};
+    const card = el('div', { class: 'card', style: 'margin-bottom:16px' },
+      el('p', { class: 'meta', style: 'margin:0', text: ROUT[k].title + ' · anonymous' }),
+      el('p', { class: 'meta', style: 'margin:2px 0 0', text: r.reveal ? 'Results are on the board.' : 'Tap one answer for each. Only class totals are shown.' }));
+    ROUT[k].questions.forEach((c, qi) => {
+      card.append(el('p', { style: 'margin:16px 0 8px;font-family:var(--disp);font-weight:800;font-size:20px;line-height:1.2', text: c.q }));
+      const box = el('div', { class: 'stack16' });
+      const pick = mineR['q' + qi];
+      const supp = c.supportFrom != null && pick >= c.supportFrom && CONFIG.supportNote;
+      const noteFor = () => supp ? el('p', { class: 'support', role: 'note', style: 'margin:0' }, CONFIG.supportNote,
+          CONFIG.supportLink && /^https:\/\//.test(CONFIG.supportLink.url) ? el('span', { style: 'display:block;margin-top:8px' }, el('a', { href: CONFIG.supportLink.url, target: '_blank', rel: 'noopener', style: 'color:var(--blue);font-weight:700', text: CONFIG.supportLink.text })) : null)
+        : c.notes && c.notes[pick] ? el('p', { class: 'cheer', role: 'note', style: 'margin:0', text: c.notes[pick] }) : null;
+      c.options.forEach((o, i) => {
+        box.append(el('button', { class: 'opt', 'aria-pressed': String(pick === i), onclick: () => store.set('rResp/' + k + '/' + device + '/q' + qi, i) },
+          el('span', { class: 'L', text: LETTERS[i] }), el('span', { text: o })));
+        if (i === pick) { const n = noteFor(); if (n) box.append(n); }
+      });
+      card.append(box);
+    });
+    lb.append(card);
+  });
+  if (!p && !spot && !openR.length) lb.append(el('div', { class: 'card empty' }, 'Nothing live right now.'));
+  else if (p) {
+    lb.append(el('div', { class: 'card', style: 'margin-bottom:12px' },
+      el('p', { style: 'margin:0;font-family:var(--disp);font-weight:800;font-size:22px;line-height:1.2;overflow-wrap:anywhere', text: p.text }),
+      el('p', { class: 'meta', text: !p.open ? 'This question is closed.' : p.type !== 'mc' ? 'Jot a short response, then be ready to share it out loud.' : p.reveal ? 'Results are on the board. Be ready to explain your choice out loud.' : mine ? 'Locked in. Results stay hidden until your instructor reveals them. Be ready to explain your choice.' : 'Tap one answer.' })));
+    if (p.type === 'mc') {
+      const box = el('div', { class: 'stack16' });
+      (p.options || []).forEach((o, i) => box.append(el('button', {
+        class: 'opt', 'aria-pressed': String(mine && mine.v === i), disabled: !p.open,
+        onclick: () => store.set('responses/' + p.id + '/' + device, { v: i, ts: Date.now() })
+      }, el('span', { class: 'L', text: LETTERS[i] }), el('span', { text: o }))));
+      lb.append(box);
+    } else {
+      if (p.open) $('#openForm').hidden = false;
+      if (mine) lb.append(el('p', { class: 'ok', style: 'margin:0 0 12px;overflow-wrap:anywhere' }, 'Sent: ' + mine.v));
+    }
+  }
+
+  /* ask list */
+  const qs = questions().sort((a, b) => b.ts - a.ts);
+  const al = $('#askList'); al.replaceChildren();
+  if (!qs.length) al.append(el('div', { class: 'card empty' }, 'No questions yet. Be the first.'));
+  qs.forEach(q => al.append(el('div', { class: 'card qItem' },
+    el('div', { class: 'tx' }, q.text,
+      el('div', { class: 'meta' }, q.answered ? el('span', { class: 'tag', text: 'Answered' }) : null, q.answered ? ' ' : '',
+        (myQs.has(q.id) ? 'Yours' : '') + (typed ? (myQs.has(q.id) ? ' · ' : '') + q.replies.length + (q.replies.length === 1 ? ' typed answer' : ' typed answers') : ''))))));
+
+  /* answer */
+  const pl = $('#pickList'); pl.replaceChildren();
+  const open = qs.filter(q => !q.answered);
+  if (pickId && !qs.find(q => q.id === pickId)) pickId = null;
+  if (!open.length && !pickId) pl.append(el('div', { class: 'card empty' }, 'No open questions from classmates right now.'));
+  open.forEach(q => pl.append(el('button', { class: 'pick', 'aria-pressed': String(q.id === pickId), onclick: () => { pickId = q.id; renderStudent(); $('#replyTx').focus(); } },
+    q.text, el('div', { class: 'meta', text: q.replies.length + (q.replies.length === 1 ? ' answer' : ' answers') }))));
+  const pq = qs.find(q => q.id === pickId);
+  $('#replyForm').hidden = !pq;
+  if (pq) {
+    $('#replyFor').textContent = pq.text;
+    $('#replyThread').replaceChildren(...pq.replies.map(r => el('div', { class: 'reply', text: r.text })));
+  }
+
+  /* pulse */
+  const my = pulse()[device];
+  $$('[data-pulse]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pulse === my)));
+  $('#pulseNow').textContent = my === 'confused' ? "Speak up, or unmute if you are online, and tell us where you got lost. You're probably not the only one." : my === 'clear' ? 'Thanks. Tap it again to withdraw.' : 'No signal sent.';
+
+}
+
+/* ---------- board ---------- */
+let bTab = 'ci', sort = 'old';
+$$('#bTabs [data-btab]').forEach(b => b.onclick = () => {
+  bTab = b.dataset.btab;
+  $$('#bTabs [data-btab]').forEach(x => x.setAttribute('aria-selected', x === b));
+  $$('#board [data-bpane]').forEach(p => p.hidden = p.dataset.bpane !== bTab);
+});
+$('#openSw').onclick = () => store.update('settings', { open: !isOpen(), openUntil: null });
+$('#open2').onclick = () => store.update('settings', { open: true, openUntil: Date.now() + 120000 });
+$('#typedSw').onclick = () => store.set('settings/typedAnswers', !settings().typedAnswers);
+setInterval(() => {
+  const u = settings().openUntil;
+  if (!u) return;
+  if (Date.now() >= u && view === 'board' && settings().open) store.update('settings', { open: false, openUntil: null });
+  else render();
+}, 1000);
+$('#resetMeter').onclick = async () => { if (await ask('Reset the meter?', 'This clears every Clear and Confused signal.', 'Reset')) store.remove('pulse'); };
+$('#clearAll').onclick = async () => {
+  if (!await ask('Clear everything?', 'This removes student questions, answers, responses, signals, check-ins and the live question. Your question bank stays.', 'Clear all')) return;
+  for (const k of ['questions', 'poll', 'responses', 'pulse', 'spotlight', 'routines', 'rResp']) store.remove(k);
+  toast('Board cleared.');
+};
+$('#sortOld').onclick = () => { sort = 'old'; renderBoard(); };
+$('#sortNew').onclick = () => { sort = 'new'; renderBoard(); };
+$('#pfType').onchange = () => $('#pfOpts').hidden = $('#pfType').value !== 'mc';
+function readForm() {
+  const text = $('#pfText').value.trim(), type = $('#pfType').value;
+  const options = type === 'mc' ? ['#pfA', '#pfB', '#pfC', '#pfD'].map(s => $(s).value.trim()).filter(Boolean) : [];
+  $('#pfErr').textContent = '';
+  if (!text) { $('#pfErr').textContent = 'Write the question first.'; return null; }
+  if (type === 'mc' && options.length < 2) { $('#pfErr').textContent = 'Add at least two choices.'; return null; }
+  return { text, type, options };
+}
+function resetForm() { ['#pfText', '#pfA', '#pfB', '#pfC', '#pfD'].forEach(s => $(s).value = ''); }
+function launch(item) {
+  store.remove('responses');
+  store.set('poll', { id: uid(), text: item.text, type: item.type, options: item.options || [], open: true, reveal: false, ts: Date.now() });
+  if (!isOpen()) { store.update('settings', { open: true, openUntil: null }); toast('Live for students. Participation is now on.'); }
+  else toast('Live for students.');
+}
+$('#pollForm').onsubmit = e => { e.preventDefault(); const f = readForm(); if (f) { launch(f); resetForm(); } };
+$('#pfSave').onclick = () => { const f = readForm(); if (f) { store.set('bank/' + uid(), { ...f, ts: Date.now() }); resetForm(); toast('Saved to the question bank.'); } };
+
+function bars(p, resp, big) {
+  const counts = (p.options || []).map((_, i) => resp.filter(r => r.v === i).length);
+  const tot = resp.length || 1;
+  return (p.options || []).map((o, i) => el('div', { class: 'bar' },
+    el('b', { text: LETTERS[i] }),
+    el('div', { class: 'tr' }, el('div', { class: 'fl', style: 'width:' + Math.round(counts[i] / tot * 100) + '%' })),
+    el('b', { text: counts[i] + '' }),
+    el('div', { class: 'lab', text: o })));
+}
+function startRoutine(k) {
+  store.remove('rResp/' + k);
+  store.set('routines/' + k, { open: true, reveal: false, ts: Date.now() });
+  if (!isOpen()) { store.update('settings', { open: true, openUntil: null }); toast(ROUT[k].title + ' is open. Participation is now on.'); }
+  else toast(ROUT[k].title + ' is open.');
+}
+function routineBars(k, rs, priv = false) {
+  return ROUT[k].questions.flatMap((c, qi) => !!c.private !== priv ? [] : [el('p', { style: 'margin:14px 0 2px;font-weight:700', text: c.q }), ...bars({ options: c.options }, rs.map(r => ({ v: r['q' + qi] })).filter(r => r.v != null))]);
+}
+function renderRoutine(k, box) {
+  const R0 = ROUT[k], r = routine(k), rs = rResp(k);
+  box.replaceChildren();
+  if (!r) { box.append(el('div', { class: 'row', style: 'justify-content:space-between' }, el('div', {}, el('b', { text: R0.title }), el('p', { class: 'subtle', style: 'margin:2px 0 0', text: R0.questions.map(c => c.q).join('  ·  ') })), el('button', { onclick: () => startRoutine(k) }, 'Open'))); return; }
+  box.append(el('p', { class: 'subtle', style: 'margin:0 0 4px' }, r.open ? el('span', { class: 'liveDot' }) : null, (r.open ? 'Open · ' : 'Closed · ') + rs.length + (rs.length === 1 ? ' student' : ' students')), el('b', { style: 'font-size:18px', text: R0.title }));
+  if (r.reveal) box.append(...routineBars(k, rs), el('p', { class: 'mBig', style: 'margin:14px 0 0;color:var(--blue)', text: R0.prompt }));
+  else box.append(el('p', { class: 'subtle', text: 'Results are hidden. Share them when you want to talk about where the class is.' }));
+  if (R0.questions.some(c => c.private)) box.append(el('details', { style: 'margin-top:12px' },
+    el('summary', { style: 'cursor:pointer;font-weight:700', text: 'Mental health check-in (private: never on the full-screen display)' }), ...routineBars(k, rs, true)));
+  box.append(el('div', { class: 'row', style: 'margin-top:12px' },
+    el('button', { class: 'small', style: 'background:#5aa98a', onclick: () => store.set('routines/' + k + '/reveal', !r.reveal) }, r.reveal ? 'Hide results' : 'Share results'),
+    el('button', { class: 'small', onclick: () => store.set('routines/' + k + '/open', !r.open) }, r.open ? 'Close' : 'Reopen'),
+    el('button', { class: 'small ghost', style: 'border-color:#cfe0dc', onclick: () => { store.remove('routines/' + k); store.remove('rResp/' + k); } }, 'Clear')));
+}
+function talkPrompt(p, resp) {
+  if (p.type !== 'mc') return resp.length ? 'Invite two or three people to share theirs out loud.' : 'Waiting for responses.';
+  if (!resp.length) return 'No responses yet.';
+  const counts = (p.options || []).map((_, i) => resp.filter(r => r.v === i).length);
+  const max = Math.max(...counts), top = counts.map((c, i) => c === max ? i : -1).filter(i => i >= 0);
+  const others = counts.map((c, i) => c > 0 && c < max ? LETTERS[i] : null).filter(Boolean);
+  if (top.length > 1) return 'Split between ' + top.map(i => LETTERS[i]).join(' and ') + '. One person from each side, make your case out loud.';
+  if (!others.length) return 'Everyone chose ' + LETTERS[top[0]] + '. Who can explain why, out loud?';
+  return 'Most of you chose ' + LETTERS[top[0]] + '. If you chose ' + others.join(' or ') + ', speak up or unmute and make your case.';
+}
+function meterStats() {
+  const v = Object.values(pulse());
+  const c = v.filter(x => x === 'clear').length, f = v.filter(x => x === 'confused').length;
+  return { c, f, n: c + f, a: responses().length };
+}
+function renderConn() {
+  const pill = $('#connPill');
+  if (!store) return;
+  if (store.mode === 'demo') { pill.className = 'pill'; pill.lastChild.textContent = 'Demo mode · this device only'; }
+  else { pill.className = 'pill' + (connected ? '' : ' off'); pill.lastChild.textContent = connected ? 'Live' : 'Reconnecting'; }
+}
+function renderBoard() {
+  renderConn();
+  const open = isOpen();
+  $('#openSw').setAttribute('aria-checked', String(open));
+  const until = settings().openUntil, left = until ? Math.max(0, Math.ceil((until - Date.now()) / 1000)) : 0;
+  $('#openLbl').textContent = !open ? 'Participation off' : until ? 'Open · ' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0') + ' left' : 'Participation on';
+  $('#typedSw').textContent = 'Typed peer answers: ' + (settings().typedAnswers ? 'on' : 'off');
+
+  const m = meterStats();
+  $('#nClear').textContent = m.c; $('#nConf').textContent = m.f; $('#nAns').textContent = m.a;
+  $('#mClear').style.width = (m.n ? m.c / m.n * 100 : 0) + '%';
+  $('#mConf').style.width = (m.n ? m.f / m.n * 100 : 0) + '%';
+  $('#mBig').textContent = m.n ? Math.round(m.f / m.n * 100) + '% confused' : 'No signals yet';
+
+  const qs = questions(), resp = responses(), p = poll();
+  const replies = qs.reduce((s, q) => s + q.replies.length, 0);
+  $('[data-n=sq]').textContent = qs.length ? '(' + qs.length + ')' : '';
+  $('[data-n=sa]').textContent = (p && p.type === 'open' ? resp.length : 0) + replies ? '(' + ((p && p.type === 'open' ? resp.length : 0) + replies) + ')' : '';
+
+  /* check-ins */
+  if (ROUT.start) renderRoutine('start', $('#ciStart')); else $('#ciStart').hidden = true;
+  if (ROUT.end) renderRoutine('end', $('#ciEnd')); else $('#ciEnd').hidden = true;
+  const ciOpen = Object.keys(ROUT).filter(k => routine(k) && routine(k).open).length;
+  $('[data-n=ci]').textContent = ciOpen ? '(open)' : '';
+
+  /* poll now */
+  const pn = $('#pollNow'); pn.replaceChildren();
+  if (!p) pn.append(el('h3', { text: 'Live poll' }), el('p', { class: 'subtle', text: 'Nothing is live. Write a question below or launch one from the bank.' }));
+  else {
+    pn.append(el('p', { class: 'subtle', style: 'margin:0 0 6px' }, p.open ? el('span', { class: 'liveDot' }) : null, p.open ? 'Live now · ' : 'Closed · ', resp.length + (resp.length === 1 ? ' response' : ' responses')),
+      el('h3', { style: 'font-size:26px;overflow-wrap:anywhere', text: p.text }));
+    if (p.type === 'mc' && p.reveal) pn.append(...bars(p, resp), el('p', { class: 'mBig', style: 'margin:14px 0 0;color:var(--blue)', text: talkPrompt(p, resp) }));
+    else if (p.type === 'mc') pn.append(el('p', { class: 'subtle', text: 'Results are hidden so students commit before they see the class. Reveal them to start the discussion.' }));
+    else pn.append(el('p', { class: 'subtle', text: 'Open response. Read them under Student answers, then ' + talkPrompt(p, resp).toLowerCase() }));
+    pn.append(el('div', { class: 'row', style: 'margin-top:14px' },
+      p.type === 'mc' ? el('button', { class: 'small', style: 'background:#5aa98a', onclick: () => store.set('poll/reveal', !p.reveal) }, p.reveal ? 'Hide results' : 'Reveal results') : null,
+      el('button', { class: 'small', onclick: () => store.set('poll/open', !p.open) }, p.open ? 'Close responses' : 'Reopen'),
+      el('button', { class: 'small ghost', style: 'border-color:#cfe0dc', onclick: () => { store.remove('poll'); store.remove('responses'); } }, 'Remove'),
+      el('button', { class: 'small ghost', style: 'border-color:#cfe0dc', onclick: () => { store.set('bank/' + uid(), { text: p.text, type: p.type, options: p.options || [], ts: Date.now() }); toast('Saved to the question bank.'); } }, 'Save to bank')));
+  }
+
+  /* bank */
+  const bl = $('#bankList'); bl.replaceChildren();
+  const bk = bank();
+  if (!bk.length) bl.append(el('p', { class: 'subtle', text: 'Nothing saved yet. Use "Save to bank" on the Live poll tab.' }));
+  bk.forEach(b => bl.append(el('div', { class: 'item' },
+    el('div', { class: 'tx', text: b.text }),
+    el('p', { class: 'subtle', style: 'margin:4px 0 10px', text: b.type === 'mc' ? 'Multiple choice: ' + (b.options || []).map((o, i) => LETTERS[i] + '. ' + o).join('   ') : 'Open response' }),
+    el('div', { class: 'row' },
+      el('button', { class: 'small', onclick: () => launch(b) }, 'Launch'),
+      el('button', { class: 'small ghost', style: 'border-color:#cfe0dc', onclick: () => { $('#pfText').value = b.text; $('#pfType').value = b.type; $('#pfType').onchange(); ['#pfA', '#pfB', '#pfC', '#pfD'].forEach((s, i) => $(s).value = (b.options || [])[i] || ''); $('[data-btab=poll]').click(); } }, 'Edit a copy'),
+      el('button', { class: 'small ghost', style: 'border-color:#f1c9b5;color:#c2603a', onclick: async () => { if (await ask('Delete from bank?', b.text, 'Delete')) store.remove('bank/' + b.id); } }, 'Delete')))));
+
+  /* student questions */
+  $('#sortOld').className = 'small' + (sort === 'old' ? '' : ' ghost'); $('#sortNew').className = 'small' + (sort === 'new' ? '' : ' ghost');
+  $('#sortOld').setAttribute('aria-pressed', sort === 'old'); $('#sortNew').setAttribute('aria-pressed', sort === 'new');
+  const sq = $('#sqList'); sq.replaceChildren();
+  const sorted = qs.slice().sort(sort === 'old' ? (a, b) => (!!a.answered - !!b.answered) || a.ts - b.ts : (a, b) => b.ts - a.ts);
+  if (!sorted.length) sq.append(el('p', { class: 'subtle', text: 'No student questions yet.' }));
+  sorted.forEach(q => sq.append(el('div', { class: 'item', style: q.answered ? 'opacity:.6' : '' },
+    el('div', {},
+      el('div', {}, el('div', { class: 'tx', text: q.text }), el('div', { class: 'subtle', text: when(q.ts) + (q.answered ? ' · answered' : '') + (S.spotlight === q.id ? ' · on screen' : '') }))),
+    q.replies.length ? el('div', { class: 'stack16', style: 'margin:12px 0 0' }, q.replies.map(r => el('div', { class: 'reply row', style: 'justify-content:space-between;flex-wrap:nowrap' },
+      el('span', { style: 'flex:1;overflow-wrap:anywhere', text: r.text }),
+      el('button', { class: 'small ghost', style: 'border-color:#cfe0dc', 'aria-label': 'Remove answer', onclick: () => store.remove('questions/' + q.id + '/replies/' + r.rid) }, 'Remove')))) : null,
+    el('div', { class: 'row', style: 'margin:12px 0 0' },
+      el('button', { class: 'small', onclick: () => store.set('questions/' + q.id + '/answered', !q.answered) }, q.answered ? 'Mark unanswered' : 'Mark answered'),
+      el('button', { class: 'small', style: 'background:#5aa98a', onclick: () => S.spotlight === q.id ? store.remove('spotlight') : store.set('spotlight', q.id) }, S.spotlight === q.id ? 'Take off screen' : 'Put to the class'),
+      el('button', { class: 'small ghost', style: 'border-color:#f1c9b5;color:#c2603a', onclick: () => { if (S.spotlight === q.id) store.remove('spotlight'); store.remove('questions/' + q.id); } }, 'Delete')))));
+
+  /* student answers */
+  const sa = $('#saList'); sa.replaceChildren();
+  if (p && p.type === 'open') {
+    sa.append(el('p', { class: 'subtle', style: 'margin:0', text: 'Responses to the live question: ' + p.text }));
+    const re = responseEntries().sort((a, b) => b[1].ts - a[1].ts);
+    if (!re.length) sa.append(el('p', { class: 'subtle', text: 'No responses yet.' }));
+    re.forEach(([dev, r]) => sa.append(el('div', { class: 'item row', style: 'justify-content:space-between;flex-wrap:nowrap' },
+      el('span', { class: 'tx', style: 'flex:1', text: r.v }),
+      el('button', { class: 'small ghost', style: 'border-color:#cfe0dc', onclick: () => store.remove('responses/' + p.id + '/' + dev) }, 'Remove'))));
+  } else sa.append(el('p', { class: 'subtle', style: 'margin:0', text: p ? 'The live question is multiple choice. Its results are on the Live poll tab.' : 'Launch an open-response question to collect answers here.' }));
+  if (replies) sa.append(el('p', { class: 'subtle', style: 'margin:18px 0 0', text: 'Classmates have posted ' + replies + (replies === 1 ? ' answer' : ' answers') + ' to student questions. See them under Student questions.' }));
+
+
+  if (!$('#show').hidden) renderShow();
+}
+
+/* ---------- full screen projector view ---------- */
+function renderShow() {
+  const p = poll(), resp = responses(), m = meterStats();
+  const top = questions().filter(q => !q.answered && q.id !== S.spotlight).sort((a, b) => b.ts - a.ts).slice(0, 4);
+  const left = el('div');
+  const spot = S.spotlight ? questions().find(q => q.id === S.spotlight) : null;
+  const say = t => el('p', { style: 'font-family:var(--disp);font-weight:800;font-size:clamp(22px,2.4vw,36px);color:var(--blue);margin:4vh 0 0', text: t });
+  if (spot) {
+    left.append(el('p', { style: 'color:var(--warm);font-weight:700;margin:0 0 10px;font-size:20px', text: 'A classmate asked' }), el('h2', { text: spot.text }),
+      say('Who can take this one?'),
+      el('p', { style: 'font-size:22px;color:#5d7684', text: 'Raise your hand, or unmute if you are online.' }));
+  } else if (activeRoutine() && (!p || routine(activeRoutine()).ts > p.ts)) {
+    const k = activeRoutine(), r = routine(k), rs = rResp(k);
+    left.append(el('p', { style: 'color:var(--warm);font-weight:700;margin:0 0 10px;font-size:20px', text: ROUT[k].title + ' · ' + rs.length + (rs.length === 1 ? ' student' : ' students') }));
+    if (r.reveal) left.append(el('div', { class: 'compact', style: 'font-size:clamp(17px,1.5vw,24px)' }, routineBars(k, rs)), say(ROUT[k].prompt));
+    else left.append(...ROUT[k].questions.map(c => el('h2', { style: 'font-size:clamp(26px,3.2vw,48px);margin:0 0 3vh', text: c.q })), el('p', { style: 'font-size:24px;color:#5d7684', text: 'Answer on your phone in the Live tab. It is anonymous.' }));
+  } else if (p) {
+    left.append(el('p', { style: 'color:var(--warm);font-weight:700;margin:0 0 10px;font-size:20px' }, p.open ? 'Live question · ' : 'Closed · ', resp.length + (resp.length === 1 ? ' response' : ' responses')), el('h2', { text: p.text }));
+    if (p.type === 'mc' && p.reveal) left.append(el('div', { style: 'margin-top:4vh' }, bars(p, resp, true)), say(talkPrompt(p, resp)));
+    else if (p.type === 'mc') left.append(el('div', { style: 'margin-top:4vh' }, (p.options || []).map((o, i) => el('p', { style: 'font-size:clamp(18px,1.8vw,28px);margin:8px 0' }, el('b', { text: LETTERS[i] + '.  ' }), o))), say('Pick your answer on your phone. Be ready to explain it.'));
+    else left.append(say('Jot your response on your phone, then be ready to share it out loud.'));
+  } else left.append(el('h2', { text: 'Class Compass' }), el('p', { style: 'font-size:24px;color:#5d7684', text: 'Scan the code to ask a question or tell me how you are following.' }));
+  const right = el('div', { class: 'stack16' },
+    el('div', { class: 'bCard' }, el('p', { class: 'mBig', style: 'font-size:28px', text: m.n ? Math.round(m.f / m.n * 100) + '% confused' : 'Confusion meter' }),
+      el('div', { class: 'meter', style: 'height:30px' }, el('div', { style: 'background:var(--clear);width:' + (m.n ? m.c / m.n * 100 : 0) + '%' }), el('div', { style: 'background:var(--conf);width:' + (m.n ? m.f / m.n * 100 : 0) + '%' })),
+      el('div', { class: 'mNums' }, el('div', {}, el('b', { text: m.c }), el('span', { text: 'Clear' })), el('div', {}, el('b', { text: m.f }), el('span', { text: 'Confused' })), el('div', {}, el('b', { text: m.a }), el('span', { text: 'Answered' })))),
+    el('div', { class: 'bCard' }, el('h3', { style: 'font-size:22px', text: 'Student questions' }),
+      top.length ? top.map(q => el('div', { style: 'margin-top:10px;font-size:19px;overflow-wrap:anywhere;border-left:3px solid #dbe7e4;padding-left:12px', text: q.text })) : el('p', { class: 'subtle', text: S.spotlight ? 'No other open questions.' : 'None yet.' })));
+  const qrBox = el('div', { id: 'showQr' });
+  $('#show').replaceChildren(left, right, qrBox, el('p', { class: 'closeHint', text: 'Click anywhere, or press Esc, to close.' }));
+  drawQr(qrBox, 140);
+}
+$('#fsBtn').onclick = () => {
+  $('#show').hidden = false; renderShow();
+  try { document.documentElement.requestFullscreen?.().catch(() => {}); } catch {}
+};
+function closeOver() {
+  $('#show').hidden = true; $('#qrOver').hidden = true;
+  try { if (document.fullscreenElement) document.exitFullscreen(); } catch {}
+}
+$('#show').onclick = closeOver; $('#qrOver').onclick = closeOver;
+addEventListener('keydown', e => { if (e.key === 'Escape' && (!$('#show').hidden || !$('#qrOver').hidden)) closeOver(); });
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && !$('#show').hidden) $('#show').hidden = true; });
+$('#qrBig').onclick = () => { $('#qrOver').hidden = false; drawQr($('#qrBigBox'), 600); $('#qrBigUrl').textContent = joinUrl(); };
+
+/* ---------- QR ---------- */
+function joinUrl() {
+  if (CONFIG.joinUrl) return CONFIG.joinUrl.replace(/#.*$/, '') + '#join';
+  if (/^https?:$/.test(location.protocol)) return location.origin + location.pathname + '#join';
+  return '';
+}
+let qrLib = null;
+function drawQr(box, size) {
+  box.replaceChildren();
+  const url = joinUrl();
+  if (!url) { box.append(el('p', { style: 'color:#1f3a4d;margin:0;max-width:180px;font-size:14px', text: 'The QR code appears once this page is on a web address.' })); return; }
+  const go = () => { try { new QRCode(box, { text: url, width: size, height: size, correctLevel: QRCode.CorrectLevel.M }); } catch { box.append(el('p', { style: 'color:#1f3a4d;margin:0', text: url })); } };
+  if (window.QRCode) go();
+  else (qrLib ||= loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js')).then(go).catch(() => box.append(el('p', { style: 'color:#1f3a4d;margin:0', text: url })));
+}
+
+/* ---------- render ---------- */
+function render() {
+  if (view === 'student') renderStudent();
+  else if (view === 'board') renderBoard();
+}
+subs.push(render);
+
+let qrDrawn = false;
+subs.push(() => { if (view === 'board' && !qrDrawn) { qrDrawn = true; drawQr($('#qr'), 180); $('#joinUrl').textContent = joinUrl(); } });
+
+/* sample question bank for demo mode only */
+function seedDemo() {
+  if (ls.get('cc-seeded')) return;
+  ls.set('cc-seeded', '1');
+  const t = Date.now();
+  store.set('bank/s1', { text: 'How confident do you feel applying today\'s topic on your own?', type: 'mc', options: ['Very confident', 'Somewhat confident', 'Not yet', 'Not sure'], ts: t });
+  store.set('bank/s2', { text: 'What is one real-world example of today\'s topic?', type: 'open', options: [], ts: t + 1 });
+  store.set('bank/s3', { text: 'Muddiest point: what is still unclear from today?', type: 'open', options: [], ts: t + 2 });
+}
+
+(async () => {
+  if (CONFIG.firebase) {
+    try { store = await liveStore(CONFIG.firebase); }
+    catch { store = localStore(); toast('Could not reach the live database. Running in demo mode.'); }
+  } else { store = localStore(); seedDemo(); }
+  $('[data-modenote]').textContent = store.mode === 'demo'
+    ? 'Demo mode: data stays in this browser. Open the student view in a second tab to try both sides.'
+    : '';
+  route();
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
